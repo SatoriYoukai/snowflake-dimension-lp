@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks[2]
+\title{The dimension exponent for snowflakes\\of normed spaces in \(L_p\)}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(0<\omega<1\) and \(2<p<\infty\), we determine the least exponent
+\(\beta\) for which the \(\omega\)-snowflake of every \(k\)-dimensional
+normed space embeds into \(L_p\) with distortion \(O(k^\beta)\). The
+answer is \(\omega/2\), resolving Question~48 of Naor's \emph{An average
+John theorem}. Our examples are norms defined by polynomially many
+linear functionals. They require distortion at least a constant times
+\((k/\log(2k))^{\omega/2}\). A finite set of sign vectors supplies both the
+norm and the directions in which we test the derivative of a smoothed
+embedding. We also give a proof on a finite integer grid.
+\end{abstract}
+
+\section{The question and the result}
+
+We use the real space \(L_p=L_p([0,1],dt;\R)\). For a real normed space
+\(X\) and \(0<\omega<1\), an embedding of its \(\omega\)-snowflake
+with distortion at most \(D\) is a map \(f:X\to L_p\) that, after
+rescaling, satisfies
+\begin{equation}\label{eq:distortion}
+  \|x-y\|_X^\omega\le \|f(x)-f(y)\|_p
+   \le D\|x-y\|_X^\omega\qquad(x,y\in X).
+\end{equation}
+Write \(b(\omega,p)\) for the infimum of the exponents \(\beta\in(0,1]\)
+for which some \(A=A(\omega,p,\beta)<\infty\) allows
+\(D\le A k^\beta\) simultaneously for all \(k\ge1\) and all real
+\(k\)-dimensional \(X\), with the map chosen separately for each \(X\).
+Naor \cite[Lemma~2 and Question~48]{naor} obtained the sharp power
+\(\omega/2\) for Hilbert space, noted the corresponding conclusion
+for \(1\le p\le2\), and asked for \(b(\omega,p)\) when \(p>2\).
+Here the distortion controls every pair in the source.
+
+\begin{theorem}\label{thm:main}
+Fix \(0<\omega<1\) and \(2<p<\infty\). There exist positive constants
+\(c,C\) depending only on \(p,\omega\) such that for all integers \(k\ge1\)
+the following hold.
+\begin{enumerate}
+\item Every real \(k\)-dimensional normed space admits a map as in
+\eqref{eq:distortion} with \(D\le C k^{\omega/2}\).
+\item Some real \(k\)-dimensional normed space \(X_k\) satisfies
+\[
+ D\ \ge\ c\left(\frac{k}{\log(2k)}\right)^{\omega/2}
+\]
+for every map as in \eqref{eq:distortion}. This estimate already holds
+on a suitable finite subset of \(X_k\).
+\end{enumerate}
+Consequently \(b(\omega,p)=\omega/2\), and the infimum is attained.
+\end{theorem}
+
+The main point is the choice of \(X_k\). Each selected direction \(u\)
+will have norm \(k\), while a typical Gaussian displacement will have
+norm at most of order \(\sqrt{k\log(2k)}\). Yet against \emph{any} scalar
+gradient the directional derivatives have a bounded \(p\)-th moment
+relative to the Euclidean length of that gradient. Matching a high
+even moment of independent signs lets us arrange all three properties
+with the same directions. We use smoothing and Bessel's inequality to
+control the gradient, and translation averaging to compare its bound
+with the long increments. A discrete version of this argument makes
+the finite obstruction explicit.
+
+\section{Signs and a small set of directions}
+
+We write \(|z|_2\) for the Euclidean norm. The notation
+\(\langle u,z\rangle\) denotes the usual real inner product.
+All logarithms are natural.
+
+\begin{lemma}\label{lem:signs}
+For every \(q>0\) there are constants \(c_q,C_q>0\) such that for a vector
+\(\varepsilon\) of independent uniform signs and any \(z\in\R^d\),
+\[
+ c_q |z|_2\le
+ \big(\E|\langle\varepsilon,z\rangle|^q\big)^{1/q}
+ \le C_q |z|_2.
+\]
+For even positive integers \(q\) one can take \(C_q=\sqrt q\).
+\end{lemma}
+
+\begin{proof}
+Set \(S=\langle\varepsilon,z\rangle\). For \(q=2r\), only products
+in which each index occurs an even number of times contribute to
+\(\E S^{2r}\). Each such product is nonnegative and admits at least one
+pairing of its \(2r\) positions with equal indices in every pair.
+Summing over all pairings, with independent index choices for each
+pair, gives
+\[
+ \E S^{2r}\le (2r-1)!!\,|z|_2^{2r}\le(2r)^r|z|_2^{2r}.
+\]
+Monotonicity of probability moments gives the remaining upper bounds.
+For the lower bound suppose \(|z|_2=1\) by homogeneity, the zero case being
+immediate. Then \(\E S^2=1\), \(\E S^4\le3\), and Cauchy--Schwarz gives
+\(1\le 1/2+\sqrt{3\,\mathbb P(|S|\ge1/\sqrt2)}\).
+Thus \(c_q=2^{-1/2}12^{-1/q}\) suffices.
+\end{proof}
+
+\begin{lemma}\label{lem:directions}
+Let \(m\) be the least even integer at least \(p\). There is a set
+\(U\subseteq\{-1,1\}^k\) of size \(M\le k^m+1\) with positive
+weights \(a_u\) summing to one such that for all \(z\in\R^k\),
+\[
+ \sum_{u\in U} a_u \langle u,z\rangle^2=|z|_2^2,\qquad
+ \left(\sum_{u\in U} a_u |\langle u,z\rangle|^p\right)^{1/p}
+ \le\sqrt m\,|z|_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Take the expectation of \(\varepsilon^{\otimes m}\) for \(k\)
+independent uniform signs. This is a convex combination of tensors in
+\(\R^{k^m}\), so it is a combination of at most \(k^m+1\) of them.
+Indeed, if more points occur with positive weights, take a nonzero
+affine dependence and subtract a multiple from the weights until some
+weight first vanishes. This preserves both the sum of the weights and
+their barycentre. Iteration gives the desired support \(U\).
+The resulting weights preserve every second moment
+\(\E\varepsilon_i\varepsilon_j\), since the product is unchanged by
+multiplication by \(\varepsilon_1^{m-2}\). They also preserve the
+\(m\)-th moment of each linear form. Apply Lemma~\ref{lem:signs}
+and monotonicity of probability moments.
+\end{proof}
+
+
+
+\section{An embedding at the upper exponent}
+\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+Fix $0<\omega<1$ and $2<p<\infty$. There exists $B_{\omega,p}<\infty$
+such that for every real normed space $X$ of dimension $k\ge1$ there is
+a map $f:X\to L_p([0,1])$ satisfying, for all $x,y\in X$,
+\[
+ \|x-y\|_X^\omega\le\|f(x)-f(y)\|_p
+ \le B_{\omega,p} k^{\omega/2}\|x-y\|_X^\omega .
+\]
+\end{proposition}
+
+\begin{proof}
+We give the construction to make explicit both the dimension dependence
+and the realization in real $L_p([0,1])$.
+
+\paragraph{A Euclidean comparison.}
+Identify $X$ linearly with $\R^k$ and represent the dual unit ball
+$K$ by column vectors $z$ acting as $x\mapsto z^\top x$.
+Choose a matrix $A$ maximizing the determinant in
+$\mathcal C=\operatorname{conv}\{zz^\top:z\in K\}$.
+Indeed, $K$ is compact and $\mathcal C$ is compact as well. To see the
+latter, in any combination with more than $k^2+1$ positive coefficients
+the matrices are affinely dependent. Vary the coefficients along this
+dependence until one first vanishes, preserving the sum and the
+represented matrix. Iteration realizes $\mathcal C$ as the continuous
+image of the product of $K^{k^2+1}$ and the closed probability simplex
+on $k^2+1$ points.
+Every matrix in $\mathcal C$ is positive semidefinite. By averaging the
+outer products of sufficiently small positive multiples of the coordinate
+vectors we obtain a positive multiple of the identity. Thus $\det A>0$.
+
+For $z\in K$ and $t>0$ the matrix $(A+tzz^\top)/(1+t)$ belongs to
+$\mathcal C$. Maximality gives
+\[
+ 1+t z^\top A^{-1} z
+ =\frac{\det(A+tzz^\top)}{\det A}
+ \le (1+t)^k .
+\]
+For the equality, factor out $A$ and expand
+$\det(I+t(A^{-1}z)z^\top)$ by multilinearity in the columns. All
+terms choosing two or more columns from the perturbation vanish.
+Taking $t=1/k$ gives $z^\top A^{-1}z\le(e-1)k\le 2k$.
+By Cauchy--Schwarz for the inner product induced by $A$,
+\[
+ |z^\top x|^2 \le (z^\top A^{-1}z)(x^\top A x) \le 2k\,x^\top A x.
+\]
+Taking the supremum over $z\in K$ and using Hahn--Banach gives the
+lower estimate below. For the upper estimate, write
+$A=\sum_{i=1}^n w_i z_i z_i^\top$ with $z_i\in K$, $w_i\ge0$ and
+$\sum_i w_i=1$. The linear map
+$T x=(\sqrt{w_i}\,z_i^\top x)_{i=1}^n$ satisfies
+\begin{equation}\label{eq:upper-euclidean}
+ (2k)^{-1}\|x\|_X^2\le |T x|_2^2=x^\top A x\le \|x\|_X^2 .
+\end{equation}
+
+\paragraph{The scalar snowflake.}
+Put $q=\omega p$. For $s\in\R$ and $j\in\mathbb Z$ set
+\[
+ \Phi_j(s)=2^{j\omega}\big(\cos(2^{-j}s)-1,\ \sin(2^{-j}s)\big).
+\]
+We claim that $\Phi=(\Phi_j)_{j\in\mathbb Z}$ takes values in
+$\ell_p(\mathbb Z\times\{1,2\})$ and satisfies
+\begin{equation}\label{eq:upper-scalar}
+ a |s-t|^\omega\le\|\Phi(s)-\Phi(t)\|_{\ell_p}
+ \le b |s-t|^\omega
+\end{equation}
+with $a=2^{-\omega}\sqrt{2}\sin(1/2)>0$ and
+\[
+ b^p=\frac{2^p}{1-2^{-q}}+\frac{1}{1-2^{-p(1-\omega)}} .
+\]
+For $d=|s-t|>0$ choose $m\in\mathbb Z$ with $2^m\le d<2^{m+1}$.
+The Euclidean length of the $j$-th difference is
+$2^{1+j\omega}|\sin(2^{-j-1}d)|$, so its $\ell_p^2$ norm is at most
+$2^{j\omega}\min\{2,2^{-j}d\}$. Summing the $p$-th powers over $j\le m$
+gives at most $2^p d^q/(1-2^{-q})$. For $j\ge m+1$ the sum is at most
+$d^p 2^{-(m+1)p(1-\omega)}/(1-2^{-p(1-\omega)})$.
+Since $d<2^{m+1}$ this proves the upper estimate, and taking $t=0$
+proves membership. At $j=m$ the sine argument lies in $[1/2,1)$, and
+one of the two coordinates has absolute value at least the Euclidean
+length divided by $\sqrt{2}$. This gives the lower estimate. For
+$d=0$ both estimates hold trivially.
+
+\paragraph{Combining the coordinates.}
+Let $\Sigma=\{-1,1\}^n$ with the uniform probability measure. For
+$\varepsilon\in\Sigma$ define the $\varepsilon$-block of $F(x)$ by
+\[
+ F(x)_\varepsilon=|\Sigma|^{-1/p}\Phi(\langle\varepsilon,T x\rangle).
+\]
+Thus $F$ takes values in $\ell_p(\Sigma\times\mathbb Z\times\{1,2\})$.
+By \eqref{eq:upper-scalar} its $p$-th power distance is bounded below
+and above by $a^p$ and $b^p$, respectively, times
+$\E_\varepsilon|\langle\varepsilon,T(x-y)\rangle|^q$.
+By Lemma~\ref{lem:signs} and \eqref{eq:upper-euclidean} this yields
+\[
+ a c_q^\omega (2k)^{-\omega/2}\|x-y\|_X^\omega
+ \le\|F(x)-F(y)\|_{\ell_p}
+ \le b C_q^\omega\|x-y\|_X^\omega .
+\]
+
+Enumerate the coordinates by $r=1,2,\ldots$ and send a sequence
+$(v_r)$ to the function taking value $2^{r/p}v_r$ on
+$(2^{-r},2^{1-r}]$ and value zero at the origin. This is a real linear
+isometry into $L_p([0,1])$ by summation over disjoint intervals.
+Apply this isometry to $(2k)^{\omega/2}F/(a c_q^\omega)$ to obtain
+$f$, with $B_{\omega,p}=2^{\omega/2}(b/a)(C_q/c_q)^\omega$.
+\end{proof}
+
+\section{The lower bound by Gaussian smoothing}
+\label{sec:lower-gaussian}
+
+\begin{proposition}\label{prop:lower-gaussian}
+Fix $2<p<\infty$ and $0<\omega<1$. For each integer $k\ge1$ there is a
+norm $\|\cdot\|_X$ on $\mathbb R^k$ such that every map
+$f:\mathbb R^k\to L_p([0,1])$ satisfying
+\begin{equation}\label{eq:gauss-dist}
+ \|x-y\|_X^\omega\le \|f(x)-f(y)\|_p
+       \le D\|x-y\|_X^\omega \qquad(x,y\in\mathbb R^k)
+\end{equation}
+obeys
+\[
+ D\ge c_{p,\omega}\left(\frac{k}{\log(2k)}\right)^{\omega/2},
+\]
+where $c_{p,\omega}>0$ is independent of $k$ and $f$.
+\end{proposition}
+
+\begin{proof}
+We will choose directions that are long in $X$ but have bounded
+average $p$-th moments against every Euclidean unit vector. A standard
+Gaussian displacement will be short in $X$. Smoothing at this scale
+allows us to test all the directions against a single gradient at
+each point.
+
+\paragraph{The norm and the smoothing scale.}
+Take $U$, $M=|U|$, and the probability weights $(a_u)_{u\in U}$
+from Lemma~\ref{lem:directions}. Thus $U\subseteq\{-1,1\}^k$,
+$M\le k^m+1$ for the least even integer $m\ge p$, and for every
+$z\in\mathbb R^k$ we have
+\begin{equation}\label{eq:gauss-design}
+ \sum_{u\in U} a_u\langle u,z\rangle^2=|z|_2^2,\qquad
+ \sum_{u\in U} a_u|\langle u,z\rangle|^p\le m^{p/2}|z|_2^p.
+\end{equation}
+Set $\|x\|_X=\max_{u\in U}|\langle u,x\rangle|$.
+By \eqref{eq:gauss-design} this is a norm. Cauchy--Schwarz gives
+$\|x\|_X\le \sqrt{k}|x|_2$, and testing $u$ against itself gives
+$\|u\|_X=k$ for every $u\in U$.
+For a standard Gaussian $G$ in $\mathbb R^k$, each
+$k^{-1/2}\langle u,G\rangle$ is standard normal. Thus
+\[
+ \mathbb P(\|G\|_X>\sqrt{k}t)\le 2M e^{-t^2/2}\qquad(t\ge0).
+\]
+With $a=\sqrt{2\log(2M)}$, this bounds
+$\mathbb P(k^{-1/2}\|G\|_X>a+s)$ by $e^{-s^2/2}$ for $s\ge0$.
+Integrating this tail bounds every fixed positive moment of
+$(k^{-1/2}\|G\|_X-a)_+$ independently of $k$.
+Since $M\le k^m+1$, it follows that
+\begin{equation}\label{eq:gauss-scale}
+ S:=\big(\mathbb E\|G\|_X^{\omega p}\big)^{1/p}
+       \le C_{p,\omega}(k\log(2k))^{\omega/2}.
+\end{equation}
+
+\paragraph{A gradient estimate.}
+Define $h(x)=\mathbb E f(x+G)$ by Bochner integration. By
+\eqref{eq:gauss-dist}, $f$ is continuous and grows at most as
+$\|f(0)\|_p+D k^{\omega/2}|x|_2^\omega$ in norm. Hence $h$ is continuously
+differentiable and
+\[
+ \partial_i h(x)=\mathbb E\big[G_i F_x(G)\big],
+ \qquad F_x(G)=f(x+G)-f(x).
+\]
+Indeed, differentiate the Gaussian density in the integral with
+variable $y=x+G$ and use $\mathbb E G_i=0$. Locally in $x$ the
+density and its first derivatives are dominated by a constant times
+$(1+|y|_2)e^{-|y|_2^2/4}$, justifying differentiation.
+Also,
+\begin{equation}\label{eq:gauss-residual}
+ \|h(x)-f(x)\|_p^p\le\mathbb E\|F_x(G)\|_p^p\le D^p S^p .
+\end{equation}
+
+For fixed $x$, identify $F_x$ with its scalar representative on the
+product of Gaussian space and $[0,1]$ by Fubini's theorem. Then
+$b_x(t)=(\partial_i h(x)(t))_{i=1}^k$ is given almost everywhere by
+the corresponding scalar integrals. Since $p>2$, the section
+$F_x(\cdot,t)$ lies in Gaussian $L_2$ for almost every $t$.
+Bessel's inequality for the orthonormal family $G_1,\ldots,G_k$
+and Jensen's inequality give
+\[
+ |b_x(t)|_2^p
+ \le \big(\mathbb E |F_x(G,t)|^2\big)^{p/2}
+ \le \mathbb E |F_x(G,t)|^p.
+\]
+Apply \eqref{eq:gauss-design} to $b_x(t)$, integrate in $t$, and
+use \eqref{eq:gauss-residual} to obtain the uniform estimate
+\begin{equation}\label{eq:gauss-gradient}
+ \sum_{u\in U}a_u\|Dh(x)[u]\|_p^p
+ \le m^{p/2}\int_0^1 |b_x(t)|_2^p\,dt
+ \le m^{p/2} D^p S^p .
+\end{equation}
+
+\paragraph{Translation averaging.}
+Let $Q_R=[-R,R]^k$ for $R>0$. By the fundamental theorem of calculus
+and Jensen's inequality,
+\[
+ \|h(x+u)-h(x)\|_p^p
+ \le \int_0^1\|Dh(x+s u)[u]\|_p^p\,ds .
+\]
+For every $s\in[0,1]$ and $u\in U$, the translated box $Q_R+s u$ lies
+in $Q_{R+1}$. Translating the integral separately for each $u$ and
+$s$, then enlarging to this common box before summing, yields
+\[
+ \frac{1}{|Q_R|}\int_{Q_R}\sum_{u\in U}a_u
+       \|h(x+u)-h(x)\|_p^p\,dx
+ \le (1+1/R)^k m^{p/2} D^p S^p
+\]
+by \eqref{eq:gauss-gradient}. On the other hand,
+\eqref{eq:gauss-dist} and \eqref{eq:gauss-residual} imply for every
+$x,u$ that
+\[
+ k^\omega\le 2DS+\|h(x+u)-h(x)\|_p .
+\]
+Averaging and using the preceding moment estimate gives
+$k^\omega\le (2+(1+1/R)^{k/p}\sqrt m)DS$.
+Let $R$ tend to infinity for fixed $k$ and invoke
+\eqref{eq:gauss-scale} to conclude.
+\end{proof}
+
+\section{A finite-difference proof of the lower bound}
+\label{sec:discrete}
+
+This proof uses only finite averages on the source. In particular, it suffices
+to impose the distortion inequalities on the integer lattice. The key
+identity expresses a unit shift of a smoothed function by fixing one sign
+in each row of a random sign matrix. Averaging the location of the fixed
+sign isolates an orthogonal family in the linear part of the identity.
+
+\begin{lemma}\label{lem:finite-shifts}
+Let $I$ be finite, $v_i\in\mathbb Z^k$ and
+$g_i:\mathbb Z^k\to\R$ bounded for each $i\in I$. If for every
+$x\in\mathbb Z^k$ one has
+\[
+ c\le \sum_{i\in I}\big(g_i(x+v_i)-g_i(x)\big),
+\]
+then $c\le0$.
+\end{lemma}
+\begin{proof}
+Induct on $|I|$, the empty case being immediate. Fix $i\in I$ and
+a positive integer $L$. Sum the hypothesis at $x+\ell v_i$ for
+$0\le\ell<L$. The $i$-th contribution telescopes to
+$g_i(x+Lv_i)-g_i(x)\le2\sup_y|g_i(y)|$. The remaining contributions
+are differences of the bounded functions
+$\widetilde g_j(x)=\sum_{\ell=0}^{L-1}g_j(x+\ell v_i)$
+in the directions $v_j$, since translations commute. The induction
+hypothesis gives $Lc-2\sup_y|g_i(y)|\le0$. As $L$ is arbitrary,
+$c\le0$.
+\end{proof}
+
+\begin{proposition}\label{prop:discrete}
+Let $k\ge1$, $2<p<\infty$ and $0<\omega<1$. Let $m$ be the least
+even integer at least $p$. Take the sign vectors $u\in U$, weights
+$a_u$ and $M=|U|\le k^m+1$ of Lemma~\ref{lem:directions}, and define
+$\|x\|_X=\max_{u\in U}|\langle u,x\rangle|$. Suppose that
+$f:\mathbb Z^k\to L_p([0,1])$ satisfies
+\[
+ \|x-y\|_X^\omega\le\|f(x)-f(y)\|_p
+ \le D\|x-y\|_X^\omega\qquad (x,y\in\mathbb Z^k).
+\]
+Then for every even integer $r\ge\max\{2,\omega p\}$,
+\begin{equation}\label{eq:discrete-bound}
+ D\ge \frac{2^\omega}{4+2\sqrt m}
+        \left(\frac{\sqrt k}{\sqrt r\, M^{1/r}}\right)^\omega.
+\end{equation}
+In particular $D\ge c_{p,\omega}(k/\log(2k))^{\omega/2}$.
+\end{proposition}
+
+\begin{proof}
+Set $N=2^k$ and $n=N^2$. Let $(\varepsilon_{ij})_{1\le i\le k,\,1\le j\le n}$
+be independent uniform signs. Write $Y^{(s)}_i=\sum_{j=1}^s\varepsilon_{ij}$
+for $0\le s\le n$, and set $Y=Y^{(n)}$. By the even moment bound in
+Lemma~\ref{lem:signs},
+\[
+ \E\|Y^{(s)}\|_X^r
+ \le \sum_{u\in U}\E|\langle u,Y^{(s)}\rangle|^r
+ \le M(rks)^{r/2}.
+\]
+Thus for all $x\in\mathbb Z^k$ and $s\le n$, monotonicity of probability
+moments gives
+\begin{equation}\label{eq:discrete-noise}
+ \left(\E\|f(x+Y^{(s)})-f(x)\|_p^p\right)^{1/p}
+ \le D\left(\E\|Y^{(s)}\|_X^r\right)^{\omega/r}
+ \le \Delta,\qquad
+ \Delta:=D\big(N\sqrt{rk}\,M^{1/r}\big)^\omega.
+\end{equation}
+In particular $F(x):=\E f(x+Y^{(n-1)})$ satisfies
+$\|F(x)-f(x)\|_p\le\Delta$.
+
+\paragraph{A shift identity.}
+Put $R_i=Y_i/N$. These variables are independent and centered with
+$\E R_i^2=1$. For $b\in\{-1,1\}^k$, let
+\[
+ P_b=\prod_{i=1}^k(1+b_iR_i/N).
+\]
+We have the exact identity
+\begin{equation}\label{eq:discrete-shift}
+ F(x+b)=\E\big[P_b f(x+Y)\big].
+\end{equation}
+Indeed, fix one column $j_i$ in each row $i$. Multiplying the uniform
+probability mass by $\prod_i (1+b_i\varepsilon_{i j_i})$ fixes
+$\varepsilon_{i j_i}=b_i$ and leaves all other entries independent
+uniform signs. Under this law $Y$ has the distribution of $b+Y^{(n-1)}$.
+Averaging over the $n^k$ choices of $(j_i)_i$ replaces the multiplier
+by $P_b$ because $Y_i/n=R_i/N$.
+
+Write $P_b=1+N^{-1}\sum_i b_i R_i+Q_b$. A term of degree $d$ in the
+expansion of $P_b$ has probability $L_2$ norm $N^{-d}$ by independence.
+There are at most $2^k=N$ terms of degree at least two, whence
+\begin{equation}\label{eq:discrete-remainder}
+ \big(\E |Q_b|^2\big)^{1/2}\le N\cdot N^{-2}=N^{-1}.
+\end{equation}
+
+\paragraph{The first-order term.}
+At a fixed $x$, put $H=f(x+Y)-f(x)$ and $B_i=\E[R_i H]$.
+Choose measurable representatives for the finitely many values of $H$,
+so $B_i(t)=\E[R_i H(t)]$ almost everywhere. Orthogonality of the $R_i$
+and Jensen's inequality give
+\[
+ \left(\sum_i |B_i(t)|^2\right)^{p/2}
+ \le \big(\E |H(t)|^2\big)^{p/2}\le \E |H(t)|^p.
+\]
+Apply the direction moment bound of Lemma~\ref{lem:directions} to
+$(B_i(t))_i$ and integrate in $t$. By \eqref{eq:discrete-noise},
+\[
+ \sum_{u\in U}a_u\left\|\sum_i u_i B_i\right\|_p^p
+ \le m^{p/2}\E\|H\|_p^p\le m^{p/2}\Delta^p.
+\]
+Also, by Cauchy--Schwarz and \eqref{eq:discrete-remainder},
+\[
+ \|\E[Q_b H]\|_p
+ \le(\E |Q_b|^2)^{1/2}(\E\|H\|_p^2)^{1/2}\le\Delta/N.
+\]
+Since $\E P_b=1$, subtracting the two identities
+\eqref{eq:discrete-shift} with $b=u,-u$ gives
+\[
+ F(x+u)-F(x-u)=\frac2N\sum_i u_i B_i+\E[(Q_u-Q_{-u})H].
+\]
+Consequently $d_u(x):=\|F(x+u)-F(x-u)\|_p$ satisfies
+\begin{equation}\label{eq:discrete-local}
+ \sum_{u\in U}a_u d_u(x)\le (2\sqrt m+2)\Delta/N
+\end{equation}
+by the triangle inequality and the probability moment bound above.
+
+\paragraph{Long segments.}
+We have $\|u\|_X=k$ by testing $u$ against itself. For $0\le j<N$ set
+$v_{uj}=(2j+1-N)u$. Joining $x-Nu$ to $x+Nu$ in $N$ steps gives
+\[
+ (2Nk)^\omega\le 2\Delta+\sum_{j=0}^{N-1}d_u(x+v_{uj}).
+\]
+Average over $u$ and subtract $N\sum_u a_ud_u(x)$, using
+\eqref{eq:discrete-local}. The result is
+\[
+ (2Nk)^\omega-(4+2\sqrt m)\Delta
+ \le\sum_{u\in U}\sum_{j=0}^{N-1}a_u\big(d_u(x+v_{uj})-d_u(x)\big).
+\]
+The functions $d_u$ are bounded by $D(2k)^\omega$ since $F$ is an
+average of translates of $f$. Lemma~\ref{lem:finite-shifts} makes the
+left-hand side nonpositive, which proves \eqref{eq:discrete-bound}.
+Taking the least even $r\ge\max\{2,\omega p,\log M\}$ gives $M^{1/r}\le e$
+and $r\le C_p\log(2k)$, as required.
+\end{proof}
+
+\begin{remark}[A finite grid]\label{rem:grid}
+The same power and logarithm hold on an explicit finite set.
+Let \(B,B^+\) be the integer cubes centered at zero of radii \(kN\)
+and \((k+1)N\) in the maximum norm, respectively, and let \(S_k\)
+be the integer cube of radius \((k+1)N+n\). Suppose the distortion
+inequalities hold only on \(S_k\). The estimates through
+\eqref{eq:discrete-local} hold for \(x\in B^+\), since the noise and the
+shifted noise have coordinates of absolute value at most \(n\).
+For \(x\in B\), the long segment and all its translated centers lie
+in \(B^+\). Average its estimate over \(x\in B\) and \(u\in U\).
+For each \(u,j\), translation sends \(B\) injectively into \(B^+\),
+so nonnegativity gives
+\[
+ (2Nk)^\omega
+ \le 2\Delta+\frac{N}{|B|}\sum_{y\in B^+}\sum_{u\in U}a_u d_u(y)
+ \le \big(2+e(2\sqrt m+2)\big)\Delta .
+\]
+Here \(|B^+|/|B|\le(1+1/k)^k\le e\). With the same choice of \(r\)
+this proves the claimed finite obstruction.
+\end{remark}
+
+
+\section{The exponent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:upper} gives the upper bound.
+Proposition~\ref{prop:lower-gaussian} gives the lower bound on the
+whole space, and Remark~\ref{rem:grid} gives the same order
+on a finite subset. If \(\beta<\omega/2\), then
+\[
+ \frac{k^{\omega/2-\beta}}{(\log(2k))^{\omega/2}}\longrightarrow\infty
+ \qquad(k\longrightarrow\infty).
+\]
+Thus no fixed constant can work for such a \(\beta\). Every
+\(\beta\in[\omega/2,1]\) works by the upper bound and \(k\ge1\).
+\end{proof}
+
+The lower bound leaves open whether the logarithmic factor can be
+removed in the worst-case distortion.
+
+\paragraph{Scope of the formalization.}
+The accompanying Lean project addresses the exponent statement for
+real normed spaces, including admissibility at \(\omega/2\) and the
+exclusion of every smaller positive exponent. Its lower bound uses the
+finite-difference argument with a moment order chosen for each strict
+gap in exponents. The Gaussian proof, the quantitative logarithmic
+estimate and the explicit finite cube are additional results of the
+paper, outside the scope of the formalization.
+
+\paragraph{Disclosure.}
+Siyuan Li set the research goals and acceptance criteria. OpenAI's
+Codex, using GPT models, developed the arguments, drafted the text,
+wrote the Lean code and performed internal checks. No independent
+human peer review is claimed.
+
+\begin{thebibliography}{1}
+\bibitem{naor}
+A.~Naor, \emph{An average John theorem},
+Geom.\ Topol.\ \textbf{25} (2021), 1631--1717.
+\href{https://doi.org/10.2140/gt.2021.25.1631}{doi:10.2140/gt.2021.25.1631}.
+Question and lemma numbers refer to
+\href{https://arxiv.org/pdf/1905.01280v2}{arXiv:1905.01280v2}, p.~39
+for Question~48.
+\end{thebibliography}
+\end{document}
